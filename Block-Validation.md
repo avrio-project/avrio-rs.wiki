@@ -36,13 +36,14 @@
   - Check block's timestamp is not `transaction_timestamp_max_offset` in the future or past
   - Check block's timestamp is above the previous block/ prev_block
   - Check block.txn.len() <= 10
-  - For each transaction, validate it
   - If Send block:
     - Check signature
+    - For each transaction, validate it
+    - check each transaction's sender key is the creator of this block
   - Else:
     - Check we have the Send block for this block
     - Check all block.txns.recieve_key == block.chain_key
-
+    - Check send block is in fact a send block
 # Thin mode:
 - Check block hash
 - Check for conflicting block
