@@ -25,11 +25,12 @@
 - If height = 0:
   - Check if prev hash == "00000000000"
   - Check if we have a preset genesis block for that chain, if we do make sure they are the same
-  - Check if the account already exists
+  - Check if the account already exists (ensure it does not)
   - Check if the block is a Send block
   - Make sure there are no transactions in the block
   - check block signature
 - Else:
+  - Check account *does* exist
   - Get block at height block.height - 1 for block.chain_key 
   - Make sure got block (call it prev_block).hash = block.prev_hash
   - Check block's timestamp is not `transaction_timestamp_max_offset` in the future or past
