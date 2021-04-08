@@ -1,0 +1,32 @@
+# Old method:
+- Get account of the sender
+- Get the txn count of the sender
+- Check transaction type is supported
+- Check the extra field is all alphanumeric
+- check the nonce == got txn count of the sender
+- check the hash of the transaction is correct
+- check the amount is over 1 
+- Check size of extra for each type:
+  - Normal: 100
+  - Fullnode reg: 296
+  - Username reg: 298
+- Check the txn has a receiver
+- Check gas for each type of transaction and that max gas > gas used:
+  - Normal: 20 + (60 * length of extra)
+  - Message: 20 + (100 * length of extra)
+  - Claim: Don't check gas
+  - Other: 20
+- If unlock time != 0, check timestamp < unlock time
+- If type= username reg check amount > username_burn_amount
+- Check timestamp is not more than transaction_timestamp_max_offset in the future
+- if the access key is empty:
+  - if type != claim check account balance > amount + fee 
+  - Check the extra size is not over 100 (DUPLICATE: SHOULD NOT HAVE BEEN RECHECKED)
+  - Check the sender account exists
+  - Check the signature is valid
+- Else:
+  - Try to find the access key in the sender's account 
+  - if the type of transaction is not claim check that the access keys allowance is above the amount + fee 
+  - Try to decode the access key 
+  - Check the signature using a decoded access key
+ 
